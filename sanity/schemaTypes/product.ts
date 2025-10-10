@@ -6,7 +6,28 @@ export const product = defineType({
   type: "document",
   fields: [
     { name: "name", title: "Name", type: "string" },
-    { name: "category", title: "Category", type: "string" },
+    {
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "T-Shirts", value: "t-shirts" },
+          { title: "Hoodies", value: "hoodies" },
+          { title: "Long pants", value: "long_pants" },
+          { title: "Short pants", value: "short_pants" },
+          { title: "Jackets", value: "jackets" },
+          { title: "Dresses", value: "dresses" },
+          { title: "Skirts", value: "skirts" },
+          { title: "Shoes", value: "shoes" },
+          { title: "Accessories", value: "accessories" },
+          { title: "Sets", value: "sets" },
+          { title: "Sweatshirts", value: "sweatshirts" },
+        ],
+        layout: "dropdown",
+      },
+      validation: (Rule) => Rule.required(),
+    },
     { name: "description", title: "Description", type: "text" },
     { name: "price", title: "Price", type: "number" },
     {
