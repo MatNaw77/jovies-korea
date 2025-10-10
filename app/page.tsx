@@ -1,11 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
-const images = [
-  "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=80",
-];
+const images = ["/banner1.avif", "/banner2.avif", "/banner3.avif"];
 
 export default function App() {
   const [current, setCurrent] = useState(0);
@@ -22,7 +19,9 @@ export default function App() {
     <div className="font-sans text-gray-900">
       <div className="relative w-full h-[700px] overflow-hidden">
         {images.map((img, i) => (
-          <img
+          <Image
+            height={700}
+            width={10000}
             key={i}
             src={img}
             alt={`Banner ${i}`}
@@ -52,8 +51,10 @@ export default function App() {
               key={i}
               className="bg-white shadow-md rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform"
             >
-              <img
-                src={`https://source.unsplash.com/400x500/?korean,fashion,clothes&sig=${i}`}
+              <Image
+                height={700}
+                width={200}
+                src={`/banner1.avif`}
                 alt="Product"
                 className="w-full h-72 object-cover"
               />
