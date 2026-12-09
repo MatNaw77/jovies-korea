@@ -1,12 +1,12 @@
 // Public site settings used for SEO (canonical URLs, sitemap, structured data).
 
+// Canonical URLs, sitemap and structured data always point at the production domain,
+// so preview deployments (*.vercel.app) never compete with it in Google.
+const PRODUCTION_URL = "https://jovies-korea.shop";
+
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/\/+$/, "");
-  // Set automatically on Vercel production deployments.
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
-  return "http://localhost:3000";
+  return (explicit || PRODUCTION_URL).replace(/\/+$/, "");
 }
 
 export const SITE_URL = resolveSiteUrl();
