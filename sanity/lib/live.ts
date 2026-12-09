@@ -2,8 +2,11 @@
 // Before using it, import and render "<SanityLive />" in your layout, see
 // https://github.com/sanity-io/next-sanity#live-content-api for more information.
 import { defineLive } from "next-sanity/live";
-import { client } from './client'
+import { client, readToken } from './client'
 
 export const { sanityFetch, SanityLive } = defineLive({
   client,
+  serverToken: readToken ?? false,
+  // Never send a token to the browser: it would let anyone read prices from the Sanity API.
+  browserToken: false,
 });

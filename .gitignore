@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# images pulled from Facebook for import
+/scripts/facebook-images/
+/scripts/facebook-images-hd/

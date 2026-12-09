@@ -1,0 +1,153 @@
+[
+  {
+    "post": 1,
+    "name": "Túi xách da chần trám kèm charm",
+    "category": "bags",
+    "price": 890000,
+    "sizes": ["SMALL", "LARGE"],
+    "colors": [],
+    "description": "Túi da chần trám dáng xinh, đi học đi làm hay đi chơi đều hợp, dùng thoải mái không sợ xót. Có kèm charm như ảnh thật chụp tại store.\nSize nhỏ 890.000₫ / size to 980.000₫.",
+    "isFeatured": false
+  },
+  {
+    "post": 2,
+    "name": "Áo nhung cổ lọ",
+    "category": "tops",
+    "price": 1050000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["ghi", "đen"],
+    "description": "Áo nhung cổ lọ mềm mịn, sang trọng cho mùa đông. Phối cùng chân váy nhung là đủ set.\nMàu: ghi / đen.",
+    "isFeatured": false
+  },
+  {
+    "post": 4,
+    "name": "Chân váy bút chì 23 màu",
+    "category": "skirts",
+    "price": 1200000,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [],
+    "description": "Mẫu chân váy hot năm ngoái, hãng đã restock đủ full 23 màu.\n3 độ dài: ngắn 45cm / midi 55cm / dài 63cm.\nSize S / M / L (+50.000₫) / XL (+50.000₫).",
+    "isFeatured": true
+  },
+  {
+    "post": 5,
+    "name": "Áo hai dây viền ren có sẵn mút",
+    "category": "tops",
+    "price": 995000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["trắng", "be", "tím nho"],
+    "description": "Áo hai dây có sẵn mút, không cần lo chọn bra hay lộ dây. Dáng ôm nhẹ tôn eo, viền ren điệu đà vừa đủ. Mặc ở nhà xinh, khoác thêm cardigan hay blazer là đi cà phê được luôn.\nMàu: trắng / be / tím nho.",
+    "isFeatured": false
+  },
+  {
+    "post": 6,
+    "name": "Khăn quàng cổ len",
+    "category": "accessories",
+    "price": 790000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["be", "hồng", "tím lavender"],
+    "description": "Mùa đông muốn mặc đẹp mà không cần mua quá nhiều áo khoác thì chỉ cần vài chiếc khăn xinh. Màu nhẹ nhàng, dễ phối với mọi set đồ.\nMàu: be / hồng / tím lavender.",
+    "isFeatured": false
+  },
+  {
+    "post": 7,
+    "name": "Áo nỉ kẻ sọc",
+    "category": "sweatshirts",
+    "price": 850000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Áo nỉ kẻ sọc chuẩn vibe warm & cozy mùa đông, mặc đi làm hay đi cà phê đều xinh.\n3 màu.",
+    "isFeatured": false
+  },
+  {
+    "post": 9,
+    "name": "Váy len xòe tay hến",
+    "category": "dresses",
+    "price": 1250000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["be", "đen"],
+    "description": "Ăn mặc đơn giản nhưng vẫn xinh. Váy len dáng xòe, tay hến, phối boots cao cổ là chuẩn mùa đông.\nMàu: be / đen.",
+    "isFeatured": false
+  },
+  {
+    "post": 10,
+    "name": "Áo blouse cổ cao xếp ly",
+    "category": "tops",
+    "price": 2000000,
+    "discountValue": 53.5,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Áo blouse sát nách cổ cao, xếp ly bay bổng. Nguyên giá hơn 2 triệu, hãng đang sale chỉ còn 930.000₫.\n3 màu.",
+    "isFeatured": true
+  },
+  {
+    "post": 11,
+    "name": "Áo dài tay viền ren cổ tim",
+    "category": "tops",
+    "price": 620000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["trắng", "be", "xanh lục", "nâu", "đen"],
+    "description": "Áo dài tay mỏng, viền ren xinh xắn ở cổ tim và gấu áo. Hợp thời tiết chớm lạnh, dễ mặc dễ phối.\nMàu: trắng / be / xanh lục / nâu / đen.",
+    "isFeatured": false
+  },
+  {
+    "post": 13,
+    "name": "Áo blouse bèo nhún",
+    "category": "tops",
+    "price": 1200000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "BST mới từ hãng yêu thích. Blouse bèo nhún cổ buộc nơ, nữ tính và nhẹ nhàng.\n2 màu.",
+    "isFeatured": false
+  },
+  {
+    "post": 14,
+    "name": "Quần short dạ",
+    "category": "short-pants",
+    "price": 1290000,
+    "sizes": ["S", "M"],
+    "colors": ["nâu camel", "đỏ rượu", "đen"],
+    "description": "Bảng màu năm nay quá đẹp. Quần short dạ dáng không hề bị ngắn, mặc yên tâm. Phối tất da và boots cao cổ cực chuẩn.\nMàu: nâu camel / đỏ rượu / đen.",
+    "isFeatured": false
+  },
+  {
+    "post": 15,
+    "name": "Áo len cổ khóa kéo",
+    "category": "knitwear",
+    "price": 1490000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["be", "ghi", "xanh navy"],
+    "description": "Vẫn dáng áo quarter zip quen thuộc nhưng chất liệu len ấm áp, mặc cùng jeans là đủ đẹp.\nMàu: be / ghi / xanh navy.",
+    "isFeatured": true
+  },
+  {
+    "post": 16,
+    "name": "Áo khoác tơ mỏng",
+    "category": "tops",
+    "price": 950000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Thời tiết lúc nóng lúc lạnh thì áo tơ mỏng là chân ái. Khoác ngoài áo hai dây hay đầm đều xinh.\n1 màu, freesize.",
+    "isFeatured": false
+  },
+  {
+    "post": 17,
+    "name": "Set len áo hoodie & chân váy",
+    "category": "sets",
+    "price": 1090000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["kem", "xám đậm", "đen"],
+    "description": "Set len gồm áo hoodie khóa kéo và chân váy dài, ấm áp mà vẫn thanh lịch.\nMàu: kem / xám đậm / đen.",
+    "isFeatured": true
+  },
+  {
+    "post": 18,
+    "name": "Áo len cổ cao co giãn",
+    "category": "knitwear",
+    "price": 850000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Chiếc áo len siêu hot, co giãn cực tốt nên từ size XXS đến XXXL đều mặc vừa. Ôm dáng gọn gàng, thoải mái, không gây khó thở. Cổ cao 3 phân vừa phải.\n8 màu.",
+    "isFeatured": false
+  }
+]

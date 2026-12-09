@@ -1,0 +1,61 @@
+export interface SanityImage {
+  _key: string;
+  asset: { _ref: string; _type: string };
+  hotspot?: { x: number; y: number; width: number; height: number };
+}
+
+export interface Product {
+  _id: string;
+  name: string;
+  slug: { current: string };
+  category: string;
+  gender: string;
+  description: string;
+  /** Removed on the server for visitors who are not signed in (see lib/catalog.ts). */
+  price?: number;
+  images: SanityImage[];
+  sizes: string[];
+  stock: number;
+  isFeatured: boolean;
+  isDiscount: boolean;
+  /** Removed together with price for visitors who are not signed in. */
+  discountValue?: number;
+  createdAt: string;
+}
+
+export interface CartItem {
+  productId: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  size: string;
+  imageUrl: string;
+  quantity: number;
+  slug: string;
+}
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  tops: "Áo",
+  knitwear: "Áo len",
+  "t-shirts": "Áo thun",
+  hoodies: "Áo hoodie",
+  sweatshirts: "Áo nỉ",
+  jackets: "Áo khoác",
+  dresses: "Váy liền",
+  skirts: "Chân váy",
+  "long-pants": "Quần dài",
+  "short-pants": "Quần short",
+  sets: "Set đồ",
+  bags: "Túi xách",
+  shoes: "Giày",
+  accessories: "Phụ kiện",
+};
+
+export function salePrice(price: number, discountValue?: number): number {
+  if (!discountValue) return price;
+  return Math.round((price * (1 - discountValue / 100)) / 1000) * 1000;
+}
+
+export function formatPrice(value: number): string {
+  return new Intl.NumberFormat("vi-VN").format(value) + "₫";
+}

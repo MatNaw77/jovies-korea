@@ -1,91 +1,244 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag, Search, User, LogOut, ShieldCheck } from "lucide-react";
+import { logoutAction } from "@/app/(auth)/actions";
+import { useCart } from "@/lib/cart-context";
+import { CATEGORY_LABELS } from "@/lib/types";
 
-const MENU_ITEMS = [
-  { label: "New Arrivals" },
-  { label: "Categories" },
-  { label: "Sale" },
+const NAV_LINKS = [
+  { label: "Hàng mới về", href: "/products?sort=newest" },
+  { label: "Nữ", href: "/products?gender=women" },
+  { label: "Nam", href: "/products?gender=men" },
+  { label: "Sale", href: "/sale" },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+const CATEGORY_LINKS = Object.entries(CATEGORY_LABELS).map(([value, label]) => ({
+  label,
+  href: `/category/${value}`,
+}));
+
+export interface NavUser {
+  name: string;
+  role: "admin" | "customer";
+}
+
+export default function Navbar({ user }: { user: NavUser | null }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-
-  const toggleMenu = () => setOpen((prev) => !prev);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "auto";
-  }, [open]);
+  const [scrolled, setScrolled] = useState(false);
+  const { totalItems, dispatch } = useCart();
 
   useEffect(() => setMounted(true), []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+
   return (
-    <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-      <div className="flex items-center justify-between max-w-7xl mx-auto px-6 lg:px-12 py-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 bg-surface transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_1px_0_0_var(--color-border)]" : "border-b border-border"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-6">
+        {/* Mobile menu toggle */}
+        <button
+          className="lg:hidden text-text hover:text-muted transition-colors"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Mở menu"
+        >
+          <Menu size={22} />
+        </button>
+
+        {/* Logo */}
+        <Link
+          href="/"
+          className="text-base font-semibold tracking-[0.18em] uppercase text-text hover:text-muted transition-colors whitespace-nowrap"
+        >
+          Jovies Korea
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm tracking-wide text-muted hover:text-text transition-colors pb-0.5 border-b border-transparent hover:border-text ${
+                link.href === "/sale" ? "text-sale font-medium hover:text-sale hover:border-sale" : ""
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right icons */}
         <div className="flex items-center gap-4">
           <button
-            onClick={toggleMenu}
-            className="md:hidden text-gray-800 hover:text-gray-500 cursor-pointer"
-            aria-label="Toggle menu"
+            className="text-muted hover:text-text transition-colors"
+            aria-label="Tìm kiếm"
           >
-            {open ? <X size={28} /> : <Menu size={28} />}
+            <Search size={20} />
           </button>
-          <h1 className="text-2xl font-bold tracking-wide">Jovies Korea</h1>
-        </div>
-        <ul className="hidden md:flex gap-10 text-lg">
-          {MENU_ITEMS.map(({ label }) => (
-            <li
-              key={label}
-              className="hover:text-gray-500 cursor-pointer transition-colors duration-200"
+          {user ? (
+            <div className="hidden lg:flex items-center gap-4">
+              {user.role === "admin" && (
+                <Link
+                  href="/admin/users"
+                  className="text-muted hover:text-text transition-colors"
+                  aria-label="Quản trị"
+                  title="Quản trị người dùng"
+                >
+                  <ShieldCheck size={20} />
+                </Link>
+              )}
+              <span className="text-sm text-muted max-w-32 truncate" title={user.name}>
+                {user.name}
+              </span>
+              <form action={logoutAction}>
+                <button className="text-muted hover:text-text transition-colors" aria-label="Đăng xuất" title="Đăng xuất">
+                  <LogOut size={20} />
+                </button>
+              </form>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="text-muted hover:text-text transition-colors"
+              aria-label="Đăng nhập"
+              title="Đăng nhập"
             >
-              {label}
-            </li>
-          ))}
-        </ul>
+              <User size={20} />
+            </Link>
+          )}
+          <button
+            className="relative text-muted hover:text-text transition-colors"
+            aria-label="Giỏ hàng"
+            onClick={() => dispatch({ type: "OPEN_CART" })}
+          >
+            <ShoppingBag size={20} />
+            {totalItems > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-text text-surface text-[10px] font-medium flex items-center justify-center leading-none">
+                {totalItems > 9 ? "9+" : totalItems}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
+      {/* Mobile drawer */}
       {mounted &&
         createPortal(
           <>
-            {open && (
+            {menuOpen && (
               <div
-                className="fixed inset-0 bg-black/40 transition-opacity duration-300 cursor-pointer"
-                onClick={toggleMenu}
-              ></div>
+                className="fixed inset-0 bg-black/40 z-[60] transition-opacity"
+                onClick={() => setMenuOpen(false)}
+              />
             )}
             <div
-              className={`fixed top-0 left-0 h-full w-64 bg-white transform transition-transform duration-300 ease-in-out z-[60] shadow-lg ${
-                open ? "translate-x-0" : "-translate-x-full"
+              className={`fixed top-0 left-0 h-full w-72 bg-surface z-[70] flex flex-col transform transition-transform duration-300 ease-in-out ${
+                menuOpen ? "translate-x-0" : "-translate-x-full"
               }`}
             >
-              <div className="flex justify-between items-center px-6 py-4 border-b">
-                <h2 className="text-xl font-semibold">Jovies Korea</h2>
-                <button
-                  onClick={toggleMenu}
-                  aria-label="Close menu"
-                  className="cursor-pointer"
-                >
-                  <X size={24} />
+              <div className="flex items-center justify-between px-6 py-5 border-b border-border">
+                <span className="text-sm font-semibold tracking-[0.18em] uppercase">Menu</span>
+                <button onClick={() => setMenuOpen(false)} aria-label="Đóng menu">
+                  <X size={20} className="text-muted hover:text-text transition-colors" />
                 </button>
               </div>
 
-              <ul className="flex flex-col gap-6 text-lg p-6">
-                {MENU_ITEMS.map(({ label }) => (
-                  <li
-                    key={label}
-                    onClick={toggleMenu}
-                    className="hover:text-gray-500 cursor-pointer transition-colors duration-200"
-                  >
-                    {label}
-                  </li>
-                ))}
-              </ul>
+              <div className="flex-1 overflow-y-auto">
+                <div className="px-6 py-4">
+                  <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Mua sắm</p>
+                  <ul className="space-y-1">
+                    {NAV_LINKS.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setMenuOpen(false)}
+                          className={`block py-2 text-sm tracking-wide transition-colors ${
+                            link.href === "/sale"
+                              ? "text-sale font-medium"
+                              : "text-text hover:text-muted"
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="border-t border-border px-6 py-4">
+                  <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Danh mục</p>
+                  <ul className="space-y-1">
+                    {CATEGORY_LINKS.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="block py-2 text-sm text-muted hover:text-text transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="border-t border-border px-6 py-4">
+                  <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Tài khoản</p>
+                  {user ? (
+                    <ul className="space-y-1">
+                      <li className="py-2 text-sm text-text">{user.name}</li>
+                      {user.role === "admin" && (
+                        <li>
+                          <Link
+                            href="/admin/users"
+                            onClick={() => setMenuOpen(false)}
+                            className="block py-2 text-sm text-muted hover:text-text transition-colors"
+                          >
+                            Quản trị người dùng
+                          </Link>
+                        </li>
+                      )}
+                      <li>
+                        <form action={logoutAction}>
+                          <button className="block py-2 text-sm text-muted hover:text-text transition-colors">
+                            Đăng xuất
+                          </button>
+                        </form>
+                      </li>
+                    </ul>
+                  ) : (
+                    <ul className="space-y-1">
+                      <li>
+                        <Link href="/login" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-text hover:text-muted transition-colors">
+                          Đăng nhập
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/register" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-muted hover:text-text transition-colors">
+                          Đăng ký
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
+                </div>
+              </div>
             </div>
           </>,
           document.body
         )}
-    </nav>
+    </header>
   );
 }
