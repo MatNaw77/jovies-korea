@@ -47,7 +47,7 @@ export default function Navbar({ user, logo }: { user: NavUser | null; logo: str
         scrolled ? "shadow-[0_1px_0_0_var(--color-border)]" : "border-b border-border"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-6">
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-6">
         {/* Mobile menu toggle */}
         <button
           className="lg:hidden text-text hover:text-muted transition-colors"
@@ -57,11 +57,11 @@ export default function Navbar({ user, logo }: { user: NavUser | null; logo: str
           <Menu size={22} />
         </button>
 
-        {/* Logo */}
+        {/* Logo: centered on the screen on phones/tablets, left-aligned next to the nav on desktop */}
         <Link
           href="/"
           aria-label="Jovies Korea"
-          className="flex items-center gap-2.5 text-base font-semibold tracking-[0.18em] uppercase text-text hover:text-muted transition-colors whitespace-nowrap"
+          className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 flex items-center gap-2.5 text-base font-semibold tracking-[0.18em] uppercase text-text hover:text-muted transition-colors whitespace-nowrap"
         >
           {logo && (
             // eslint-disable-next-line @next/next/no-img-element
