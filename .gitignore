@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-verify/
 /out/
 
 # production
@@ -40,6 +41,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# images pulled from Facebook for import
-/scripts/facebook-images/
 /scripts/facebook-images-hd/
+
+# local data backups (contain prices)
+/backups/
+
+# images pulled from Facebook (local only)
+/scripts/facebook-images/

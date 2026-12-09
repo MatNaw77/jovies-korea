@@ -42,7 +42,7 @@ export async function getCurrentUser() {
 /** Re-checks the database so a demoted/rejected admin loses access immediately. */
 export async function requireAdmin() {
   const session = await getSession();
-  if (!session || !ObjectId.isValid(session.sub)) redirect("/login?next=/admin/users");
+  if (!session || !ObjectId.isValid(session.sub)) redirect("/login?next=/admin");
   const user = await (await users()).findOne({ _id: new ObjectId(session.sub) });
   if (!user || user.role !== "admin" || user.status !== "approved") redirect("/");
   return user;

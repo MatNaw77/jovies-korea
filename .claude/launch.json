@@ -4,14 +4,26 @@
     {
       "name": "jovies-korea",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
     },
     {
       "name": "jovies-korea-prod",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--", "-p", "3005"],
-      "port": 3005
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3005"
+      ],
+      "port": 3005,
+      "env": {
+        "NEXT_DIST_DIR": ".next-verify"
+      }
     }
   ]
 }

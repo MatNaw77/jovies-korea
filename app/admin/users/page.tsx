@@ -3,6 +3,8 @@ import Link from "next/link";
 import { users, type UserDoc, type UserStatus } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { approveUser, rejectUser, resetToPending } from "./actions";
+import AdminHeader from "../AdminHeader";
+import ScrollRow from "@/components/ScrollRow";
 
 export const metadata: Metadata = { title: "Quản lý người dùng" };
 export const dynamic = "force-dynamic";
@@ -18,6 +20,12 @@ const STATUS_LABEL: Record<UserStatus, string> = {
   pending: "Chờ duyệt",
   approved: "Đã duyệt",
   rejected: "Đã từ chối",
+};
+
+const STATUS_CLS: Record<UserStatus, string> = {
+  pending: "text-muted",
+  approved: "text-text",
+  rejected: "text-sale",
 };
 
 const fmt = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" });
@@ -39,19 +47,16 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
     s === "all" ? counts.reduce((a, c) => a + c.n, 0) : counts.find((c) => c._id === s)?.n ?? 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-5 lg:px-10 py-10">
-      <div className="mb-8 pb-6 border-b border-border">
-        <p className="text-[10px] tracking-[0.2em] uppercase text-muted mb-1.5">Quản trị</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Quản lý người dùng</h1>
-        <p className="text-sm text-muted mt-1">Đăng nhập với {admin.email}</p>
-      </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-10 py-6 sm:py-10">
+      <AdminHeader active="users" title="Người dùng" subtitle={`Đăng nhập với ${admin.email}`} />
 
-      <div className="flex flex-wrap gap-2 mb-6">
+      <ScrollRow className="mb-4 sm:mb-6">
         {TABS.map((t) => (
           <Link
             key={t.value}
             href={`/admin/users?status=${t.value}`}
-            className={`text-xs tracking-[0.1em] uppercase px-3 py-1.5 border transition-colors ${
+            aria-current={t.value === tab ? "page" : undefined}
+            className={`flex-shrink-0 whitespace-nowrap text-xs tracking-[0.1em] uppercase px-3 py-1.5 border transition-colors ${
               t.value === tab
                 ? "bg-text text-surface border-text"
                 : "border-border text-muted hover:border-text hover:text-text"
@@ -60,14 +65,41 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             {t.label} ({count(t.value)})
           </Link>
         ))}
-      </div>
+      </ScrollRow>
 
       {list.length === 0 ? (
         <div className="border border-border bg-surface py-20 text-center text-sm text-muted">
           Không có người dùng nào.
         </div>
       ) : (
-        <div className="border border-border bg-surface overflow-x-auto">
+        <>
+        {/* Phones: one card per user, actions always visible */}
+        <ul className="sm:hidden border border-border bg-surface divide-y divide-border">
+          {list.map((u) => {
+            const id = u._id.toString();
+            const isAdmin = u.role === "admin";
+            return (
+              <li key={id} className="p-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">
+                      {u.name}
+                      {isAdmin && (
+                        <span className="ml-2 text-[10px] tracking-[0.1em] uppercase border border-text px-1.5 py-0.5">Admin</span>
+                      )}
+                    </p>
+                    <p className="text-xs text-muted break-all">{u.email}</p>
+                    <p className="text-[11px] text-subtle mt-0.5">{fmt.format(u.createdAt)}</p>
+                  </div>
+                  <span className={`text-xs whitespace-nowrap ${STATUS_CLS[u.status]}`}>{STATUS_LABEL[u.status]}</span>
+                </div>
+                {!isAdmin && <UserActions id={id} status={u.status} className="mt-3" />}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="hidden sm:block border border-border bg-surface overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-[10px] tracking-[0.15em] uppercase text-muted border-b border-border">
@@ -95,43 +127,12 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
                     <td className="px-4 py-3 text-muted">{u.email}</td>
                     <td className="px-4 py-3 text-muted whitespace-nowrap">{fmt.format(u.createdAt)}</td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`text-xs ${
-                          u.status === "approved" ? "text-text" : u.status === "rejected" ? "text-sale" : "text-muted"
-                        }`}
-                      >
+                      <span className={`text-xs ${STATUS_CLS[u.status]}`}>
                         {STATUS_LABEL[u.status]}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      {!isAdmin && (
-                        <div className="flex justify-end gap-2">
-                          {u.status !== "approved" && (
-                            <form action={approveUser}>
-                              <input type="hidden" name="id" value={id} />
-                              <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 bg-text text-surface hover:bg-muted transition-colors">
-                                Duyệt
-                              </button>
-                            </form>
-                          )}
-                          {u.status !== "rejected" && (
-                            <form action={rejectUser}>
-                              <input type="hidden" name="id" value={id} />
-                              <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 border border-sale text-sale hover:bg-sale-light transition-colors">
-                                {u.status === "approved" ? "Thu hồi" : "Từ chối"}
-                              </button>
-                            </form>
-                          )}
-                          {u.status !== "pending" && (
-                            <form action={resetToPending}>
-                              <input type="hidden" name="id" value={id} />
-                              <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 border border-border text-muted hover:border-text hover:text-text transition-colors">
-                                Chờ duyệt
-                              </button>
-                            </form>
-                          )}
-                        </div>
-                      )}
+                      {!isAdmin && <UserActions id={id} status={u.status} className="justify-end" />}
                     </td>
                   </tr>
                 );
@@ -139,6 +140,38 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             </tbody>
           </table>
         </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function UserActions({ id, status, className = "" }: { id: string; status: UserStatus; className?: string }) {
+  return (
+    <div className={`flex flex-wrap gap-2 ${className}`}>
+      {status !== "approved" && (
+        <form action={approveUser}>
+          <input type="hidden" name="id" value={id} />
+          <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 bg-text text-surface hover:bg-muted transition-colors">
+            Duyệt
+          </button>
+        </form>
+      )}
+      {status !== "rejected" && (
+        <form action={rejectUser}>
+          <input type="hidden" name="id" value={id} />
+          <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 border border-sale text-sale hover:bg-sale-light transition-colors">
+            {status === "approved" ? "Thu hồi" : "Từ chối"}
+          </button>
+        </form>
+      )}
+      {status !== "pending" && (
+        <form action={resetToPending}>
+          <input type="hidden" name="id" value={id} />
+          <button className="text-xs tracking-[0.1em] uppercase px-3 py-1.5 border border-border text-muted hover:border-text hover:text-text transition-colors">
+            Chờ duyệt
+          </button>
+        </form>
       )}
     </div>
   );

@@ -9,8 +9,7 @@ import { CATEGORY_LABELS } from "@/lib/types";
 
 const NAV_LINKS = [
   { label: "Hàng mới về", href: "/products?sort=newest" },
-  { label: "Nữ", href: "/products?gender=women" },
-  { label: "Nam", href: "/products?gender=men" },
+  { label: "Tất cả sản phẩm", href: "/products" },
   { label: "Sale", href: "/sale" },
 ];
 
@@ -24,7 +23,7 @@ export interface NavUser {
   role: "admin" | "customer";
 }
 
-export default function Navbar({ user }: { user: NavUser | null }) {
+export default function Navbar({ user, logo }: { user: NavUser | null; logo: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -61,9 +60,14 @@ export default function Navbar({ user }: { user: NavUser | null }) {
         {/* Logo */}
         <Link
           href="/"
-          className="text-base font-semibold tracking-[0.18em] uppercase text-text hover:text-muted transition-colors whitespace-nowrap"
+          aria-label="Jovies Korea"
+          className="flex items-center gap-2.5 text-base font-semibold tracking-[0.18em] uppercase text-text hover:text-muted transition-colors whitespace-nowrap"
         >
-          Jovies Korea
+          {logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logo} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+          )}
+          <span className={logo ? "hidden sm:inline" : ""}>Jovies Korea</span>
         </Link>
 
         {/* Desktop nav */}
@@ -82,30 +86,30 @@ export default function Navbar({ user }: { user: NavUser | null }) {
         </nav>
 
         {/* Right icons */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1">
           <button
-            className="text-muted hover:text-text transition-colors"
+            className="flex h-9 w-9 items-center justify-center text-muted hover:text-text transition-colors"
             aria-label="Tìm kiếm"
           >
             <Search size={20} />
           </button>
           {user ? (
-            <div className="hidden lg:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-1">
               {user.role === "admin" && (
                 <Link
-                  href="/admin/users"
-                  className="text-muted hover:text-text transition-colors"
+                  href="/admin"
+                  className="flex h-9 w-9 items-center justify-center text-muted hover:text-text transition-colors"
                   aria-label="Quản trị"
-                  title="Quản trị người dùng"
+                  title="Quản trị"
                 >
                   <ShieldCheck size={20} />
                 </Link>
               )}
-              <span className="text-sm text-muted max-w-32 truncate" title={user.name}>
+              <span className="px-1.5 text-sm leading-none text-muted max-w-32 truncate" title={user.name}>
                 {user.name}
               </span>
-              <form action={logoutAction}>
-                <button className="text-muted hover:text-text transition-colors" aria-label="Đăng xuất" title="Đăng xuất">
+              <form action={logoutAction} className="flex">
+                <button className="flex h-9 w-9 items-center justify-center text-muted hover:text-text transition-colors" aria-label="Đăng xuất" title="Đăng xuất">
                   <LogOut size={20} />
                 </button>
               </form>
@@ -113,7 +117,7 @@ export default function Navbar({ user }: { user: NavUser | null }) {
           ) : (
             <Link
               href="/login"
-              className="text-muted hover:text-text transition-colors"
+              className="flex h-9 w-9 items-center justify-center text-muted hover:text-text transition-colors"
               aria-label="Đăng nhập"
               title="Đăng nhập"
             >
@@ -121,13 +125,13 @@ export default function Navbar({ user }: { user: NavUser | null }) {
             </Link>
           )}
           <button
-            className="relative text-muted hover:text-text transition-colors"
+            className="relative flex h-9 w-9 items-center justify-center text-muted hover:text-text transition-colors"
             aria-label="Giỏ hàng"
             onClick={() => dispatch({ type: "OPEN_CART" })}
           >
             <ShoppingBag size={20} />
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-text text-surface text-[10px] font-medium flex items-center justify-center leading-none">
+              <span className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full bg-text text-surface text-[10px] font-medium flex items-center justify-center leading-none">
                 {totalItems > 9 ? "9+" : totalItems}
               </span>
             )}
@@ -146,7 +150,7 @@ export default function Navbar({ user }: { user: NavUser | null }) {
               />
             )}
             <div
-              className={`fixed top-0 left-0 h-full w-72 bg-surface z-[70] flex flex-col transform transition-transform duration-300 ease-in-out ${
+              className={`fixed top-0 left-0 h-[100dvh] w-72 max-w-[85vw] bg-surface z-[70] flex flex-col transform transition-transform duration-300 ease-in-out ${
                 menuOpen ? "translate-x-0" : "-translate-x-full"
               }`}
             >
@@ -158,6 +162,45 @@ export default function Navbar({ user }: { user: NavUser | null }) {
               </div>
 
               <div className="flex-1 overflow-y-auto">
+                <div className="border-b border-border px-6 py-4 bg-bg">
+                  <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Tài khoản</p>
+                  {user ? (
+                    <ul className="space-y-1">
+                      <li className="py-2 text-sm text-text">{user.name}</li>
+                      {user.role === "admin" && (
+                        <li>
+                          <Link
+                            href="/admin"
+                            onClick={() => setMenuOpen(false)}
+                            className="block py-2 text-sm text-muted hover:text-text transition-colors"
+                          >
+                            Quản trị
+                          </Link>
+                        </li>
+                      )}
+                      <li>
+                        <form action={logoutAction}>
+                          <button className="block py-2 text-sm text-muted hover:text-text transition-colors">
+                            Đăng xuất
+                          </button>
+                        </form>
+                      </li>
+                    </ul>
+                  ) : (
+                    <ul className="space-y-1">
+                      <li>
+                        <Link href="/login" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-text hover:text-muted transition-colors">
+                          Đăng nhập
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/register" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-muted hover:text-text transition-colors">
+                          Đăng ký
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
+                </div>
                 <div className="px-6 py-4">
                   <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Mua sắm</p>
                   <ul className="space-y-1">
@@ -194,45 +237,6 @@ export default function Navbar({ user }: { user: NavUser | null }) {
                       </li>
                     ))}
                   </ul>
-                </div>
-                <div className="border-t border-border px-6 py-4">
-                  <p className="text-[10px] uppercase tracking-[0.15em] text-subtle mb-3">Tài khoản</p>
-                  {user ? (
-                    <ul className="space-y-1">
-                      <li className="py-2 text-sm text-text">{user.name}</li>
-                      {user.role === "admin" && (
-                        <li>
-                          <Link
-                            href="/admin/users"
-                            onClick={() => setMenuOpen(false)}
-                            className="block py-2 text-sm text-muted hover:text-text transition-colors"
-                          >
-                            Quản trị người dùng
-                          </Link>
-                        </li>
-                      )}
-                      <li>
-                        <form action={logoutAction}>
-                          <button className="block py-2 text-sm text-muted hover:text-text transition-colors">
-                            Đăng xuất
-                          </button>
-                        </form>
-                      </li>
-                    </ul>
-                  ) : (
-                    <ul className="space-y-1">
-                      <li>
-                        <Link href="/login" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-text hover:text-muted transition-colors">
-                          Đăng nhập
-                        </Link>
-                      </li>
-                      <li>
-                        <Link href="/register" onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-muted hover:text-text transition-colors">
-                          Đăng ký
-                        </Link>
-                      </li>
-                    </ul>
-                  )}
                 </div>
               </div>
             </div>

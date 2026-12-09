@@ -93,7 +93,7 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
 
   await setSessionCookie({ sub: user._id.toString(), name: user.name, email: user.email, role: user.role });
   revalidatePath("/", "layout");
-  redirect(safeNext(next) ?? (user.role === "admin" ? "/admin/users" : "/"));
+  redirect(safeNext(next) ?? (user.role === "admin" ? "/admin" : "/"));
 }
 
 export async function logoutAction() {

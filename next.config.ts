@@ -13,6 +13,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets a verification build run next to `npm run dev` without sharing the .next folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  experimental: {
+    // Admin product form uploads up to 10 photos (max 8 MB each, validated in the action).
+    serverActions: { bodySizeLimit: "50mb" },
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },

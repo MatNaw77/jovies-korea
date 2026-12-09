@@ -9,7 +9,6 @@ export interface Product {
   name: string;
   slug: { current: string };
   category: string;
-  gender: string;
   description: string;
   /** Removed on the server for visitors who are not signed in (see lib/catalog.ts). */
   price?: number;
@@ -50,6 +49,21 @@ export const CATEGORY_LABELS: Record<string, string> = {
   shoes: "Giày",
   accessories: "Phụ kiện",
 };
+
+
+export const SIZE_OPTIONS: { value: string; label: string }[] = [
+  { value: "XXS", label: "XXS" },
+  { value: "XS", label: "XS" },
+  { value: "S", label: "S" },
+  { value: "M", label: "M" },
+  { value: "L", label: "L" },
+  { value: "XL", label: "XL" },
+  { value: "XXL", label: "XXL" },
+  { value: "XXXL", label: "XXXL" },
+  { value: "ONE SIZE", label: "Freesize" },
+  { value: "SMALL", label: "Nhỏ" },
+  { value: "LARGE", label: "To" },
+];
 
 export function salePrice(price: number, discountValue?: number): number {
   if (!discountValue) return price;

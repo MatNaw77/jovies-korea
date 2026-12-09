@@ -5,10 +5,9 @@ import Link from "next/link";
 import { ChevronRight, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { salePrice, formatPrice, CATEGORY_LABELS } from "@/lib/types";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor } from "@/lib/images";
 import { useCart } from "@/lib/cart-context";
 
-const GENDER_LABELS: Record<string, string> = { women: "Nữ", men: "Nam", unisex: "Unisex" };
 
 const SIZE_LABELS: Record<string, string> = { "ONE SIZE": "Freesize", SMALL: "Nhỏ", LARGE: "To" };
 
@@ -58,25 +57,25 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-5 lg:px-10 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-10 py-6 sm:py-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-muted mb-8">
-        <Link href="/" className="hover:text-text transition-colors">Trang chủ</Link>
-        <ChevronRight size={12} />
+      <nav className="flex items-center gap-2 text-xs text-muted mb-4 sm:mb-8 whitespace-nowrap min-w-0">
+        <Link href="/" className="hidden sm:inline hover:text-text transition-colors">Trang chủ</Link>
+        <ChevronRight size={12} className="hidden sm:block flex-shrink-0" />
         <Link href="/products" className="hover:text-text transition-colors">Sản phẩm</Link>
-        <ChevronRight size={12} />
+        <ChevronRight size={12} className="flex-shrink-0" />
         {category && (
           <>
             <Link href={`/category/${category}`} className="hover:text-text transition-colors capitalize">
               {CATEGORY_LABELS[category] ?? category}
             </Link>
-            <ChevronRight size={12} />
+            <ChevronRight size={12} className="flex-shrink-0" />
           </>
         )}
-        <span className="text-text truncate max-w-[160px]">{name}</span>
+        <span className="text-text truncate min-w-0">{name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 xl:gap-16">
         {/* Images */}
         <div className="space-y-3">
           <div className="relative aspect-[3/4] bg-border overflow-hidden">
@@ -101,16 +100,17 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
           </div>
 
           {imageUrls.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1">
+            <div className="grid grid-cols-5 gap-2 sm:flex sm:gap-2">
               {imageUrls.map((url, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveImg(i)}
-                  className={`flex-shrink-0 w-20 h-24 relative overflow-hidden border-2 transition-colors ${
+                  aria-label={`Ảnh ${i + 1}`}
+                  className={`relative aspect-[4/5] sm:aspect-auto sm:flex-shrink-0 sm:w-20 sm:h-24 overflow-hidden border-2 transition-colors ${
                     activeImg === i ? "border-text" : "border-transparent"
                   }`}
                 >
-                  <Image src={url} alt={`${name} ${i + 1}`} fill className="object-cover" />
+                  <Image src={url} alt={`${name} ${i + 1}`} fill sizes="80px" className="object-cover" />
                 </button>
               ))}
             </div>
@@ -118,7 +118,7 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
         </div>
 
         {/* Info */}
-        <div className="lg:py-4 flex flex-col gap-6">
+        <div className="lg:py-4 flex flex-col gap-5 sm:gap-6">
           <div>
             {category && (
               <Link
@@ -253,9 +253,6 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
           <div className="border-t border-border pt-4 text-xs text-subtle space-y-1.5">
             {category && (
               <p>Danh mục: <span className="text-muted">{CATEGORY_LABELS[category] ?? category}</span></p>
-            )}
-            {product.gender && (
-              <p>Giới tính: <span className="text-muted capitalize">{GENDER_LABELS[product.gender] ?? product.gender}</span></p>
             )}
           </div>
         </div>

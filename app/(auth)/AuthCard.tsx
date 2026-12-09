@@ -12,15 +12,15 @@ export function AuthCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="max-w-md mx-auto px-5 py-16">
+    <div className="max-w-md mx-auto px-4 sm:px-5 py-8 sm:py-16">
       <p className="text-[10px] tracking-[0.2em] uppercase text-muted mb-1.5">
         <Link href="/" className="hover:text-text transition-colors">Jovies Korea</Link>
         {" / "}
         {title}
       </p>
-      <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">{title}</h1>
       {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
-      <div className="mt-8 bg-surface border border-border p-6 sm:p-8">{children}</div>
+      <div className="mt-6 sm:mt-8 bg-surface border border-border p-5 sm:p-8">{children}</div>
       <p className="mt-6 text-sm text-muted text-center">{footer}</p>
     </div>
   );

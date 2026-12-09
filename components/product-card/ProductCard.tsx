@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { salePrice, formatPrice } from "@/lib/types";
-import { urlFor } from "@/sanity/lib/image";
+import { urlFor } from "@/lib/images";
 
 interface Props {
   product: Product;

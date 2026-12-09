@@ -32,7 +32,7 @@ export default function CartDrawer() {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-full max-w-sm bg-surface z-[90] flex flex-col shadow-2xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-[100dvh] w-full max-w-sm bg-surface z-[90] flex flex-col shadow-2xl transform transition-transform duration-300 ease-in-out ${
           state.isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
