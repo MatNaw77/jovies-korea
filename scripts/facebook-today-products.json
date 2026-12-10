@@ -1,0 +1,129 @@
+[
+  {
+    "post": "2125745734752519",
+    "name": "Chân váy nhung dài viền ren",
+    "category": "skirts",
+    "price": 1180000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["nâu", "đen"],
+    "description": "Chân váy nhung ánh nhẹ, dáng suông dài rủ tự nhiên, viền ren ở gấu điệu đà vừa đủ. Cạp chun thoải mái, đi tiệc cuối năm cũng không cần hóp bụng.\nMàu: nâu / đen.",
+    "isFeatured": true
+  },
+  {
+    "post": "2125729764754116",
+    "name": "Áo khoác tweed Seocookie",
+    "category": "jackets",
+    "priceLabel": "1.xxx.000₫",
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Áo khoác tweed hãng Seocookie, sợi bông xù viền tua, dáng ôm thanh lịch. Giá hãng rẻ bất ngờ – nhắn shop để biết giá chính xác.",
+    "isFeatured": true
+  },
+  {
+    "id": "fb-post-2125712044755888-1",
+    "post": "2125712044755888",
+    "name": "Áo len trắng tay ngắn",
+    "category": "knitwear",
+    "price": 750000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["trắng"],
+    "description": "Áo len trắng tay ngắn, mềm mại, phối cùng áo nhung hai dây là thành set đen trắng kinh điển, hack tuổi cực xinh.",
+    "isFeatured": false
+  },
+  {
+    "id": "fb-post-2125712044755888-2",
+    "post": "2125712044755888",
+    "name": "Áo nhung hai dây chiết eo",
+    "category": "tops",
+    "price": 790000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["đen"],
+    "description": "Áo nhung hai dây thiết kế chiết eo, xòe nhẹ phần gấu vừa tôn dáng vừa khéo che bụng dưới. Phối cùng áo len trắng tay ngắn là đủ set.",
+    "isFeatured": false
+  },
+  {
+    "id": "fb-post-2125692948091131-1",
+    "post": "2125692948091131",
+    "name": "Áo nhung cổ lọ tay lỡ",
+    "category": "tops",
+    "price": 830000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Áo nhung cổ lọ tay lỡ, vai bồng nhẹ, mix cùng chân váy nhung là set Giáng sinh xinh mà trẻ. Đặt sớm để kịp mặc Noel nhé.\n5 màu.",
+    "isFeatured": false
+  },
+  {
+    "id": "fb-post-2125692948091131-2",
+    "post": "2125692948091131",
+    "name": "Chân váy nhung tăm ngắn",
+    "category": "skirts",
+    "price": 830000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Chân váy nhung tăm dáng ngắn, phối cùng áo nhung cổ lọ là đủ set đi chơi Giáng sinh. Mua 2-3 màu mix đồ đều xinh.\n2 màu.",
+    "isFeatured": false
+  },
+  {
+    "post": "2125678981425861",
+    "name": "Áo len xám phối voan",
+    "category": "knitwear",
+    "price": 1150000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["xám"],
+    "description": "Nhìn qua tưởng basic, nhìn kỹ mới thấy điệu: nền len xám thanh lịch, điểm lớp voan mỏng ở cổ và cổ tay, vừa nữ tính vừa có nét kiêu kỳ rất riêng.",
+    "isFeatured": true
+  },
+  {
+    "id": "fb-post-2125645364762556-1",
+    "post": "2125645364762556",
+    "name": "Chân váy dạ có túi",
+    "category": "skirts",
+    "price": 1150000,
+    "sizes": ["S", "M"],
+    "colors": ["ghi", "đen"],
+    "description": "Chân váy dạ có túi bên hông, có lót quần bên trong. Mua từ 2 món của hãng này trở lên được giảm thêm 20.000₫ / món.\nMàu: ghi / đen.",
+    "isFeatured": false
+  },
+  {
+    "id": "fb-post-2125645364762556-2",
+    "post": "2125645364762556",
+    "name": "Áo khoác cardigan len",
+    "category": "knitwear",
+    "price": 1200000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["tím", "trắng", "xám"],
+    "description": "Áo khoác cardigan len mềm, khoác ngoài áo hai dây ren là chuẩn set nhẹ nhàng. Mua từ 2 món của hãng này trở lên được giảm thêm 20.000₫ / món.\nMàu: tím / trắng / xám.",
+    "isFeatured": false
+  },
+  {
+    "id": "fb-post-2125645364762556-3",
+    "post": "2125645364762556",
+    "name": "Áo hai dây viền ren",
+    "category": "tops",
+    "price": 799000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["trắng kem", "đen", "xám"],
+    "description": "Áo hai dây viền ren mềm mại, mặc riêng hay phối cùng cardigan đều xinh. Mua từ 2 món của hãng này trở lên được giảm thêm 20.000₫ / món.\nMàu: trắng kem / đen / xám.",
+    "isFeatured": false
+  },
+  {
+    "post": "2125670104760082",
+    "name": "Chân váy da lộn viền ren",
+    "category": "skirts",
+    "price": 820000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Chân váy da lộn dáng bút chì, viền ren ở gấu nữ tính. 2 màu, màu khaki được shop vote nhiều nhất.",
+    "isFeatured": false
+  },
+  {
+    "post": "2125508331442926",
+    "name": "Áo len đắp chéo cổ ren",
+    "category": "knitwear",
+    "price": 690000,
+    "sizes": ["ONE SIZE"],
+    "colors": [],
+    "description": "Hàng mới từ hãng: áo len đắp chéo phía trước, lót ren ở cổ, chất co giãn mặc rất thoải mái.\n5 màu.",
+    "isFeatured": false
+  }
+]

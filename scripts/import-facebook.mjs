@@ -44,7 +44,8 @@ const col = mongo.db(process.env.MONGODB_DB || "jovies").collection("products");
 try {
   const base = Date.now();
   for (const [i, p] of items.entries()) {
-    const _id = `fb-post-${p.post}`;
+    // One post can hold several products (each with its own "id"); they share the post's photos.
+    const _id = p.id ?? `fb-post-${p.post}`;
     const slug = slugify(p.name);
     if (await col.findOne({ $or: [{ _id }, { slug }] })) {
       console.log(`– ${_id} (${slug}) already exists, skipped`);
@@ -70,7 +71,8 @@ try {
       slug,
       category: p.category,
       description: p.description,
-      price: p.price,
+      // Posts without a price get a priceLabel (e.g. "1.xxx.000₫") instead.
+      ...(typeof p.price === "number" ? { price: p.price } : { priceLabel: p.priceLabel ?? "Liên hệ" }),
       isDiscount: !!p.discountValue,
       ...(p.discountValue ? { discountValue: p.discountValue } : {}),
       isFeatured: !!p.isFeatured,
