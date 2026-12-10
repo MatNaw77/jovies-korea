@@ -10,7 +10,9 @@ export interface ProductDoc {
   slug: string;
   category: string;
   description: string;
-  price: number;
+  /** Missing for products posted without a price; then priceLabel says what to show (e.g. "1.xxx.000₫"). */
+  price?: number;
+  priceLabel?: string;
   isDiscount: boolean;
   discountValue?: number;
   isFeatured: boolean;
@@ -47,6 +49,7 @@ export function toProduct(d: Partial<ProductDoc> & { _id: string }): Product {
     category: d.category ?? "",
     description: d.description ?? "",
     ...(typeof d.price === "number" ? { price: d.price } : {}),
+    ...(d.priceLabel ? { priceLabel: d.priceLabel } : {}),
     ...(typeof d.discountValue === "number" ? { discountValue: d.discountValue } : {}),
     isDiscount: !!d.isDiscount,
     isFeatured: !!d.isFeatured,
@@ -60,7 +63,7 @@ export function toProduct(d: Partial<ProductDoc> & { _id: string }): Product {
 // ---------- Storefront queries ----------
 // For visitors who may not see prices, the price fields are excluded in the MongoDB projection,
 // so they never even reach this server process (and can't leak through any output).
-const HIDE_PRICES = { price: 0, discountValue: 0 } as const;
+const HIDE_PRICES = { price: 0, discountValue: 0, priceLabel: 0 } as const;
 
 export interface ListOptions {
   category?: string;

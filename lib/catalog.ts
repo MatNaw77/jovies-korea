@@ -28,7 +28,7 @@ export function redactPrices(text: string | undefined) {
 
 function strip<T extends Product>(p: T): T {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { price, discountValue, ...rest } = p;
+  const { price, discountValue, priceLabel, ...rest } = p;
   return { ...rest, description: redactPrices(p.description) } as T;
 }
 

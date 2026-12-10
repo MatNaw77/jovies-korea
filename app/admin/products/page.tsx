@@ -66,7 +66,7 @@ export default async function AdminProductsPage({
         <ul className="sm:hidden border border-border bg-surface divide-y divide-border">
           {list.map((p) => {
             const thumb = p.images[0] ? urlFor(p.images[0]).width(128).height(160).fit("crop").url() : null;
-            const final = p.isDiscount && p.discountValue ? salePrice(p.price, p.discountValue) : null;
+            const final = p.isDiscount && p.discountValue ? salePrice(p.price ?? 0, p.discountValue) : null;
             return (
               <li key={p._id} className="flex gap-3 p-3">
                 <div className="relative w-16 flex-shrink-0 bg-border overflow-hidden" style={{ height: 80 }}>
@@ -81,10 +81,10 @@ export default async function AdminProductsPage({
                     {final ? (
                       <>
                         <span className="text-sale font-medium">{formatPrice(final)}</span>{" "}
-                        <span className="text-xs text-subtle line-through">{formatPrice(p.price)}</span>
+                        <span className="text-xs text-subtle line-through">{formatPrice(p.price ?? 0)}</span>
                       </>
                     ) : (
-                      formatPrice(p.price)
+                      typeof p.price === "number" ? formatPrice(p.price) : (p.priceLabel ?? "Chưa có giá")
                     )}
                   </p>
                   <div className="flex items-center gap-2 mt-2">
@@ -118,7 +118,7 @@ export default async function AdminProductsPage({
             <tbody>
               {list.map((p) => {
                 const thumb = p.images[0] ? urlFor(p.images[0]).width(96).height(120).fit("crop").url() : null;
-                const final = p.isDiscount && p.discountValue ? salePrice(p.price, p.discountValue) : null;
+                const final = p.isDiscount && p.discountValue ? salePrice(p.price ?? 0, p.discountValue) : null;
                 return (
                   <tr key={p._id} className="border-b border-border last:border-0">
                     <td className="px-4 py-3">
@@ -139,10 +139,10 @@ export default async function AdminProductsPage({
                       {final ? (
                         <>
                           <span className="text-sale font-medium">{formatPrice(final)}</span>{" "}
-                          <span className="text-xs text-subtle line-through">{formatPrice(p.price)}</span>
+                          <span className="text-xs text-subtle line-through">{formatPrice(p.price ?? 0)}</span>
                         </>
                       ) : (
-                        formatPrice(p.price)
+                        typeof p.price === "number" ? formatPrice(p.price) : (p.priceLabel ?? "Chưa có giá")
                       )}
                     </td>
                     <td className={`px-4 py-3 ${p.stock === 0 ? "text-sale" : "text-muted"}`}>{p.stock}</td>
