@@ -17,7 +17,7 @@ function sizeLabel(size: string): string {
 
 export default function ProductDetail({ product, showPrices }: { product: Product; showPrices: boolean }) {
   const {
-    _id, name, slug, category, description, price,
+    _id, name, slug, category, description, price, priceLabel,
     isDiscount, discountValue, images, sizes, stock,
   } = product;
 
@@ -131,7 +131,9 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-1 mb-3">{name}</h1>
 
             <div className="flex items-baseline gap-3">
-              {typeof price !== "number" ? (
+              {typeof price !== "number" && priceLabel ? (
+                <span className="text-xl font-semibold">{priceLabel}</span>
+              ) : typeof price !== "number" ? (
                 <Link
                   href={loginHref}
                   className="text-sm text-muted border-b border-muted pb-0.5 hover:text-text hover:border-text transition-colors"
@@ -236,7 +238,7 @@ export default function ProductDetail({ product, showPrices }: { product: Produc
               }`}
             >
               <ShoppingBag size={16} />
-              {added ? "Đã thêm vào giỏ!" : stock === 0 ? "Hết hàng" : "Thêm vào giỏ hàng"}
+              {added ? "Đã thêm vào giỏ!" : stock === 0 ? "Hết hàng" : typeof price !== "number" ? "Nhắn shop để hỏi giá" : "Thêm vào giỏ hàng"}
             </button>
             )}
           </div>

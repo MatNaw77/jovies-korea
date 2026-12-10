@@ -12,6 +12,8 @@ export interface Product {
   description: string;
   /** Removed on the server for visitors who are not signed in (see lib/catalog.ts). */
   price?: number;
+  /** Shown instead of a price when the product has none yet (e.g. "1.xxx.000₫"). Hidden like price. */
+  priceLabel?: string;
   images: SanityImage[];
   sizes: string[];
   stock: number;

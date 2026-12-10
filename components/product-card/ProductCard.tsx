@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function ProductCard({ product }: Props) {
-  const { name, slug, price, isDiscount, discountValue, images, createdAt } = product;
+  const { name, slug, price, priceLabel, isDiscount, discountValue, images, createdAt } = product;
   const imageUrl = images?.[0] ? urlFor(images[0]).width(600).height(750).fit("crop").url() : null;
   const hasPrice = typeof price === "number";
   const final = hasPrice && isDiscount && discountValue ? salePrice(price, discountValue) : null;
@@ -54,7 +54,9 @@ export default function ProductCard({ product }: Props) {
           {name}
         </p>
         <div className="flex items-center gap-2">
-          {!hasPrice ? (
+          {!hasPrice && priceLabel ? (
+            <span className="text-sm text-muted">{priceLabel}</span>
+          ) : !hasPrice ? (
             <span className="text-xs text-subtle">Đăng nhập để xem giá</span>
           ) : final ? (
             <>

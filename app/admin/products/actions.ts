@@ -111,7 +111,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
     if (existing) {
       await col.updateOne(
         { _id: id },
-        { $set: fields, $unset: { gender: "", ...(isDiscount ? {} : { discountValue: "" }) } }
+        { $set: fields, $unset: { gender: "", priceLabel: "", ...(isDiscount ? {} : { discountValue: "" }) } }
       );
     } else {
       await col.insertOne({ _id: randomUUID(), ...fields, createdAt: now });

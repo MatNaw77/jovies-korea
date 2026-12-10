@@ -1,0 +1,42 @@
+[
+  {
+    "post": "2124524581541301",
+    "name": "Áo len phối cổ lọ trắng",
+    "category": "knitwear",
+    "price": 890000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["kem", "đen"],
+    "description": "Áo len phối cổ lọ trắng, ảnh thật hàng về chụp cận chất. Thanh lịch, dễ phối với quần jeans hay chân váy.\nĐang sale chỉ còn 890.000₫.\nMàu: kem / đen.",
+    "isFeatured": true
+  },
+  {
+    "post": "2124569824870110",
+    "name": "Quần tất Salua hiệu ứng 3D",
+    "category": "accessories",
+    "price": 160000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["da", "đen"],
+    "description": "Quần tất Salua Hàn Quốc siêu hot, hiệu ứng 3D giúp chân mịn và che khuyết điểm. Chất đanh, không xước.\nGiá 160.000₫ / chiếc. Hàng order, đủ 2 màu: da / đen.",
+    "isFeatured": false
+  },
+  {
+    "post": "2123648688295557",
+    "name": "Áo khoác lông cổ đứng",
+    "category": "jackets",
+    "price": 1690000,
+    "sizes": ["ONE SIZE"],
+    "colors": ["trắng", "nâu", "đen"],
+    "description": "Áo khoác lông dáng ngắn cổ đứng, ảnh thật hàng về. Chất lông mềm mịn, chất lượng vượt xa giá tiền – cầm trên tay cứ tưởng 3-4 triệu.\nMàu: trắng / nâu / đen.",
+    "isFeatured": true
+  },
+  {
+    "post": "2123598648300561",
+    "name": "Áo sơ mi dài tay",
+    "category": "tops",
+    "price": 690000,
+    "sizes": ["SM", "L", "XL"],
+    "colors": [],
+    "description": "Áo sơ mi dài tay basic, nhiều màu, chất đẹp, đang sale.\nSize SM 690.000₫ / size L và XL 730.000₫.",
+    "isFeatured": false
+  }
+]
